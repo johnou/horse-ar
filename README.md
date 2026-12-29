@@ -24,17 +24,18 @@ Open the printed HTTPS URL on your phone. The temporary public link needs both p
 ## Place the horse
 
 1. Open in Safari on iPhone or Chrome on an AR-compatible Android phone.
-2. Choose Idle, Walk, Canter, Run or Jump, then tap **View in your space**.
+2. Choose Idle, Walk, Canter, Run or Jump, then tap **Quick Look** on iPhone or **View in your space** on Android.
 3. Allow camera access. Aim at a well-lit, level surface with visible texture. Move the phone slowly to let it detect the floor. Leave room for the whole horse.
 4. Drag to move and pinch to resize. In Quick Look, choose **AR** if the object tab is open.
 
 ## Circle Me
 
-In Chrome on a WebXR phone, place the horse on a level floor and tap **Circle Me · 4 m**. The horse starts ahead of you and runs clockwise. Each lap takes about 5.6 seconds. Turn the phone to follow it. The dot on the button shows the horse’s bearing, and arrows help you find it offscreen.
+- **iPhone and iPad** — In Safari tap **Circle Me** beside Quick Look on the preview page, or [open Circle Me directly](https://johnou.github.io/horse-ar/circle.html). Tap **Start camera**, allow motion and camera access and scan a well-lit, textured floor. The horse starts running once tracking settles. Tap **Bring in front** to move the horse back into view. Close with the × button to return to the preview.
+- **Android WebXR** — In Chrome place the horse on a level floor and tap **Circle Me · 4 m**. Tap **Stop circle** to restore the previous motion and placement, or select a motion to play it at the original spot.
 
-The centre follows the phone’s horizontal position, even while the motion is paused. Raising or tilting the phone leaves the horse on the detected floor. The path assumes a flat, open area and does not detect obstacles. Tap **Stop circle** to restore the previous motion and placement, or select a motion to play it at the original spot.
+The horse starts ahead of you and runs clockwise. Each lap takes about 5.6 seconds. Turn the phone to follow it. The dot shows the horse’s bearing, and arrows help you find it offscreen. The centre follows the phone’s horizontal position, even while paused. The radius is 4 m in tracked space. Physical accuracy depends on the camera’s floor and scale estimates. Use a flat, open area. The path does not detect obstacles.
 
-Circle Me needs a live WebXR camera pose. [Quick Look and Scene Viewer run outside the page](https://modelviewer.dev/examples/augmentedreality/) and keep their existing animation options. The integration uses the scene supplied by model-viewer 4.4.0. Run the XR tests before upgrading it.
+Safari loads the [8th Wall world tracker](https://8thwall.org/docs/engine/overview) on the separate camera page. It uses absolute scale and estimates a horizontal floor. The self-hosted distribution includes the original XR Engine © 2026 Niantic Spatial, Inc. under its [license and warranty disclaimer](https://github.com/8thwall/engine/blob/main/LICENSE). [Quick Look and Scene Viewer run outside the page](https://modelviewer.dev/examples/augmentedreality/) and keep their existing animation options. The WebXR integration uses the scene supplied by model-viewer 4.4.0. Run the XR tests before upgrading it.
 
 ## Change motion in AR
 
@@ -55,12 +56,15 @@ npm test
 # Run these with the server running and Google Chrome installed
 npm run browser
 npm run xr
+npm run safari
+# With Playwright WebKit installed
+TEST_WEBKIT=1 npm run safari
 npm run delivery
 # macOS with Apple USD tools
 for clip in public/models/*.usdz; do usdchecker --arkit "$clip"; done
 ```
 
-The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor, switch motions and check the rendered horse’s radius as the phone moves. The Quick Look exporter verifies every animation binding and loop in each package. Confirm camera tracking and Quick Look's configuration menu on a physical phone.
+The browser, XR, Safari and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor. Safari tests check the tracker download, use a simulated camera in Chrome and feed repeatable poses into the renderer in both browsers. The Quick Look exporter verifies every animation binding and loop in each package. Confirm camera tracking and Quick Look's configuration menu on a physical phone.
 
 ## Rebuild models
 

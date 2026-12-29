@@ -8,14 +8,16 @@
     "start": "node server.mjs",
     "tunnel": "cloudflared tunnel --no-autoupdate --url http://127.0.0.1:4178",
     "test": "node --test tests/*.test.mjs",
-    "prestart": "node scripts/scene-viewer.mjs",
+    "prestart": "node scripts/scene-viewer.mjs && node scripts/ar-assets.mjs",
     "pretest": "node scripts/scene-viewer.mjs",
     "browser": "node tests/browser.mjs",
     "xr": "node tests/xr.mjs",
+    "safari": "node tests/safari.mjs",
     "delivery": "node tests/delivery.mjs",
     "pages": "node scripts/pages.mjs"
   },
   "dependencies": {
+    "@8thwall/engine-binary": "1.0.0",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/instrument-serif": "^6.0.0",
     "@google/model-viewer": "4.4.0",

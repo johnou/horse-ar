@@ -1,9 +1,10 @@
-import { getXRScene, startCircle } from './circle.js';
+import { getXRScene, startCircle } from './circle.js?v=4';
 
 const $ = selector => document.querySelector(selector);
 const horse = $('#horse');
 const bar = $('.transport');
 const place = $('#place');
+const circleEntry = $('#circle-entry');
 const circle = $('#circle');
 const direction = $('#direction');
 const dialog = $('dialog');
@@ -24,7 +25,10 @@ const quickLook = onApple && document.createElement('a').relList.supports('ar');
 let preferWebXR = false;
 
 $('main').append(bar);
-$('#quicklook-hint').hidden = !quickLook;
+updateARHints();
+circleEntry.onclick = () => {
+  location.assign('./circle.html?motion=' + motion);
+};
 // Some browsers offer both. Prefer a tracked session when hit testing works.
 if (quickLook && window.XRSession?.prototype.requestHitTestSource && navigator.xr) {
   navigator.xr.isSessionSupported('immersive-ar').then(supported => {
@@ -215,6 +219,9 @@ horse.addEventListener('progress', e => {
 function updateARHints() {
   const useXR = (!quickLook || preferWebXR) && horse.canActivateAR && !webXRFailed && !!navigator.xr;
   $('#quicklook-hint').hidden = !quickLook || useXR;
+  $('#place-label').hidden = !$('#quicklook-hint').hidden;
+  $('#place-title').textContent = onApple && !quickLook && !useXR ? 'AR options' : 'View in your space';
+  circleEntry.hidden = !onApple || useXR;
   $('#xr-hint').hidden = !useXR;
 }
 horse.addEventListener('load', () => {
