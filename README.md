@@ -1,0 +1,65 @@
+# Equus AR
+
+[View the horse on GitHub Pages](https://johnou.github.io/horse-ar/)
+
+Animated dapple-grey Arabian horse with markerless floor placement. The horse starts at real scale (2.08 m from hoof to ear). The five motions loop in place. Only the horse and its materials travel to the AR viewer.
+
+## Run
+
+Use Node.js 22 and npm. The models are already built. Install all dependencies so the startup script can prepare the Android variants.
+
+```sh
+npm ci
+npm start
+```
+
+With the viewer running at http://127.0.0.1:4178 run the following in a second terminal with cloudflared installed.
+
+```sh
+npm run tunnel
+```
+
+Open the printed HTTPS URL on your phone. The temporary public link needs both processes and an awake, connected computer. It can take several minutes for Cloudflare to publish the DNS record. On desktop, **View in your space** shows a QR code with the selected motion.
+
+## Place the horse
+
+1. Open in Safari on iPhone or Chrome on an AR-compatible Android phone.
+2. Choose Idle, Walk, Canter, Run or Jump, then tap **View in your space**.
+3. Allow camera access. Aim at a well-lit, level surface with visible texture. Move the phone slowly to let it detect the floor. Leave room for the whole horse.
+4. Drag to move and pinch to resize. In Quick Look, choose **AR** if the object tab is open. To switch motion in a native viewer, close it and choose a different motion before reopening AR.
+
+Android WebXR uses floor hit testing and keeps the motion controls available. Devices without browser AR can use Google Scene Viewer with a single-clip GLB. iOS uses separate animated USDZ files for Apple Quick Look. Unsupported devices retain the interactive 3D preview. The server serves static files and generates QR codes. It receives no camera frames.
+
+## GitHub Pages
+
+Run `npm run pages` to build a standalone static site in `dist/`. The `gh-pages` branch contains this directory at its root. The build includes the viewer, fonts, per-motion QR codes, single-clip Android models and iPhone USDZ files. No running tunnel or Node server is needed on Pages. For a different deployment address, pass the full site URL with its trailing slash to the build command so the QR codes point to the right location.
+
+## Verify
+
+```sh
+npm test
+# Run these with the server running and Google Chrome installed
+npm run browser
+npm run xr
+npm run delivery
+# macOS with Apple USD tools
+for clip in public/models/*.usdz; do usdchecker --arkit "$clip"; done
+```
+
+The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor. Confirm device tracking and camera permissions on a physical phone.
+
+## Rebuild models
+
+[Grab3D Arabian Horse](https://grab3d.com/models/animals/arabian-horse/) is [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Grab3D describes the original mesh and textures as AI-assisted and refined in Blender. The mobile adaptation preserves three 2048 × 2048 textures and 53 bones, simplifies the mesh to 73,498 triangles, replaces the idle and walk cycles and adjusts timing, jump pose and ground contact. See [licenses](public/licenses.txt).
+
+To regenerate with Blender 5.2 and Node, run from this directory.
+
+```sh
+mkdir -p .work
+curl -fL https://grab3d.com/dl/arabian-horse-rigged/arabian-horse-rigged.glb -o .work/source.glb
+node scripts/prepare.mjs
+blender -b --factory-startup --python-exit-code 1 --python scripts/quicklook.py
+npm test
+```
+
+The server exposes only the intended site, local viewer dependencies and Android models. Source assets and tunnel logs stay in the ignored .work directory.

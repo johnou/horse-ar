@@ -1,0 +1,35 @@
+{
+  "name": "horse-ar",
+  "version": "1.0.0",
+  "description": "Equus — interactive Arabian horse in 3D and AR",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "tunnel": "cloudflared tunnel --no-autoupdate --url http://127.0.0.1:4178",
+    "test": "node --test tests/*.test.mjs",
+    "prestart": "node scripts/scene-viewer.mjs",
+    "pretest": "node scripts/scene-viewer.mjs",
+    "browser": "node tests/browser.mjs",
+    "xr": "node tests/xr.mjs",
+    "delivery": "node tests/delivery.mjs",
+    "pages": "node scripts/pages.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@google/model-viewer": "^4.4.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "iwer": "^2.10.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.183.2"
+  }
+}
