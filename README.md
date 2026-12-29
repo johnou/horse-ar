@@ -26,9 +26,15 @@ Open the printed HTTPS URL on your phone. The temporary public link needs both p
 1. Open in Safari on iPhone or Chrome on an AR-compatible Android phone.
 2. Choose Idle, Walk, Canter, Run or Jump, then tap **View in your space**.
 3. Allow camera access. Aim at a well-lit, level surface with visible texture. Move the phone slowly to let it detect the floor. Leave room for the whole horse.
-4. Drag to move and pinch to resize. In Quick Look, choose **AR** if the object tab is open. To switch motion in a native viewer, close it and choose a different motion before reopening AR.
+4. Drag to move and pinch to resize. In Quick Look, choose **AR** if the object tab is open.
 
-Android WebXR uses floor hit testing and keeps the motion controls available. Devices without browser AR can use Google Scene Viewer with a single-clip GLB. iOS uses separate animated USDZ files for Apple Quick Look. Unsupported devices retain the interactive 3D preview. The server serves static files and generates QR codes. It receives no camera frames.
+## Change motion in AR
+
+- **Android WebXR** — Tap Idle, Walk, Canter, Run or Jump in the bottom bar. The horse stays placed. Tap pause to freeze the pose, then play to resume. Choosing another motion resumes playback.
+- **Apple Quick Look** — Open the configuration menu and choose **Animation**. Each USDZ contains all five loops and opens on the motion chosen in the preview. [Apple documents how Quick Look exposes variants](https://developer.apple.com/documentation/usd/creating-usd-files-for-apple-devices#Expose-configurations-as-variants).
+- **Google Scene Viewer or older viewers without motion controls** — Close AR, choose a motion in the preview and open AR again. [Scene Viewer plays the first animation](https://developers.google.com/ar/develop/scene-viewer), so each Android fallback file contains a single clip.
+
+Unsupported devices retain the interactive 3D preview. The server serves static files and generates QR codes. It receives no camera frames.
 
 ## GitHub Pages
 
@@ -46,7 +52,7 @@ npm run delivery
 for clip in public/models/*.usdz; do usdchecker --arkit "$clip"; done
 ```
 
-The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor. Confirm device tracking and camera permissions on a physical phone.
+The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor, then switch motions in one session. The Quick Look exporter verifies every animation binding and loop in each package. Confirm camera tracking and Quick Look's configuration menu on a physical phone.
 
 ## Rebuild models
 

@@ -74,6 +74,9 @@ h1 em {display:block;font-weight:400}
   font-size:clamp(16px,1.16vw,20px);letter-spacing:-.025em;font-weight:750;
 }
 .primary svg {width:25px;height:25px}
+.primary:disabled {opacity:.65;cursor:progress}
+.primary:has(#quicklook-hint:not([hidden])) {padding:4px 14px;gap:8px;background:#c64319}
+#quicklook-hint {display:block;font-size:12px;font-weight:600;letter-spacing:0}
 .transport {
   display:flex;align-items:center;gap:12px;position:absolute;bottom:var(--foot);
   padding:8px 11px 8px 8px;left:50%;transform:translateX(-50%);z-index:2;
@@ -182,3 +185,12 @@ a {color:#b03811}
   .camera {top:auto;bottom:9px}
   #horse {height:80%;top:1%}
 }
+
+/* The WebXR overlay fills the camera view in both orientations. */
+#horse .transport {
+  width:min(calc(100% - 24px),460px);bottom:max(16px,env(safe-area-inset-bottom));
+  gap:4px;padding:6px;box-shadow:0 3px 20px #0003;user-select:none;
+}
+#horse #toggle {width:44px;height:44px}
+#horse .motions {flex:1;gap:0}
+#horse .motions button {flex:1 0 auto;min-width:44px;height:44px;padding:0 3px;font-size:clamp(12px,3.55vw,15px)}

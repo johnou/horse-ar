@@ -21,7 +21,7 @@ try {
   for (const clip of ['idle','walk','canter','run','jump']) {
     await click('[data-motion=' + clip + ']');
     assert.equal(await get('animationName'), clip);
-    assert.ok((await get('iosSrc')).endsWith('/models/' + clip + '.usdz'));
+    assert.equal(new URL(await get('iosSrc'), url).pathname, new URL('models/' + clip + '.usdz',url).pathname);
     const t = await get('currentTime');
     await page.waitForTimeout(200);
     assert.notEqual(await get('currentTime'), t);
@@ -70,10 +70,12 @@ try {
   await phone.goto(url + '?motion=jump');
   await ready(phone);
   assert.equal(await phone.locator('#horse').getAttribute('animation-name'), 'jump');
-  await phone.locator('[data-motion=walk]').tap();
-  assert.equal(await phone.locator('#horse').getAttribute('ios-src'), './models/walk.usdz');
-  await phone.locator('#place').tap();
-  assert.deepEqual(await phone.evaluate(()=>window.quickLook), [new URL('models/walk.usdz',url).pathname,'IMG']);
+  assert.ok(await phone.locator('#quicklook-hint').isVisible());
+  for (const clip of ['jump','idle','canter','run','walk']) {
+    await phone.locator('[data-motion=' + clip + ']').tap();
+    await phone.locator('#place').tap();
+    assert.deepEqual(await phone.evaluate(()=>window.quickLook), [new URL('models/'+clip+'.usdz',url).pathname,'IMG']);
+  }
   for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024]]) {
     await phone.setViewportSize({width,height});
     await phone.waitForTimeout(150);
