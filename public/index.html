@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f5f4f0">
   <title>Arabian Horse · Equus AR</title>
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,10 +43,13 @@
       <h1>Arabian <em>Horse</em></h1>
       <div class="details"><span class="coat"></span>Dapple grey<span class="divider"></span><svg><use href="#height"/></svg>2.08 m tall</div>
     </section>
-    <button id="place" class="primary"><svg><use href="#cube"/></svg>View in your space</button>
+    <button id="place" class="primary">
+      <svg><use href="#cube"/></svg>
+      <span>View in your space<small id="quicklook-hint" hidden>In AR, open Animation to switch motions</small></span>
+    </button>
 
     <model-viewer id="horse" alt="Animated dapple-grey Arabian horse"
-      src="./models/arabian.glb" ios-src="./models/idle.usdz" ar ar-placement="floor"
+      src="./models/arabian.glb" ios-src="./models/idle.usdz?v=2" ar ar-placement="floor"
       ar-modes="webxr quick-look" ar-scale="auto" xr-environment
       camera-controls touch-action="none" interaction-prompt="none"
       camera-orbit="63deg 82deg 5.2m" field-of-view="30deg"
@@ -56,7 +59,7 @@
       exposure=".77" animation-name="idle" animation-crossfade-duration="320" autoplay loading="eager">
       <span slot="ar-button" hidden></span><span slot="progress-bar" hidden></span>
       <div class="scan">Move your phone slowly over a flat, well-lit floor.</div>
-      <div class="transport" role="group" aria-label="Animation">
+      <div class="transport interactive" role="group" aria-label="Animation">
         <button id="toggle" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
         <div class="motions">
           <button data-motion="idle" aria-pressed="true">Idle</button>
@@ -85,11 +88,13 @@
       <img id="qr" alt="QR code for opening this horse on your phone" width="210" height="210" hidden>
       <p id="guidance"></p>
       <p>Point your camera at a clear, level floor. Move slowly until the surface is detected. Pinch to resize.</p>
+      <p>Use the motion buttons in WebXR or choose <b>Animation</b> in Quick Look. If your viewer has no controls, choose a motion before opening AR.</p>
       <button id="copy">Copy link</button>
     </div>
     <div id="credits" hidden>
       <p>This dapple-grey Arabian stands 2.08 m from hoof to ear. Choose a motion and tap <b>View in your space</b> to place the horse on a flat surface. Each motion loops in place.</p>
       <p>Drag to orbit, pinch or scroll to zoom, and use the reset arrow to return to the starting view.</p>
+      <p>Change motions in AR with the bottom controls in WebXR or the <b>Animation</b> menu in Quick Look. In Google Scene Viewer, choose a motion before opening AR.</p>
       <p>Model by <a href="https://grab3d.com/models/animals/arabian-horse/" target="_blank" rel="noopener noreferrer">Grab3D</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. AI-assisted mesh and textures, adapted for mobile AR. <a href="./licenses.txt" target="_blank" rel="noopener">Licenses</a></p>
     </div>
   </dialog>

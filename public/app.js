@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const horse = $('#horse');
 const bar = $('.transport');
+const place = $('#place');
 const dialog = $('dialog');
 const status = $('#status');
 const buttons = [...document.querySelectorAll('[data-motion]')];
@@ -12,8 +13,12 @@ let webXRFailed = false;
 const onAndroid = /Android/i.test(navigator.userAgent);
 const onApple = /iPad|iPhone|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const quickLook = onApple && document.createElement('a').relList.supports('ar');
 
 $('main').append(bar);
+$('#quicklook-hint').hidden = !quickLook;
+// Wait for WebXR detection before offering the single-motion Android fallback.
+place.disabled = onAndroid && !!navigator.xr;
 
 function setIcon(button, icon, label) {
   button.querySelector('use').setAttribute('href', '#' + icon);
@@ -65,10 +70,14 @@ function selectMotion(name) {
   motion = name;
   for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.motion === name);
   horse.setAttribute('animation-name', name);
-  horse.setAttribute('ios-src', './models/' + name + '.usdz');
   if (horse.loaded) horse.play();
   setIcon($('#toggle'), 'pause', 'Pause animation');
-  if (!inAR) frameHorse();
+  if (!inAR) updatePreview();
+}
+
+function updatePreview() {
+  horse.setAttribute('ios-src', './models/' + motion + '.usdz?v=2');
+  frameHorse();
 }
 for (const b of buttons) b.onclick = () => selectMotion(b.dataset.motion);
 $('#toggle').onclick = () => {
@@ -127,8 +136,8 @@ function checkFallback() {
 window.addEventListener('hashchange', checkFallback);
 checkFallback();
 
-$('#place').onclick = async () => {
-  if (onApple && document.createElement('a').relList.supports('ar')) {
+place.onclick = async () => {
+  if (quickLook) {
     // Stay inside the tap even while the WebGL preview is loading.
     const link = document.createElement('a');
     link.rel = 'ar';
@@ -146,11 +155,12 @@ $('#place').onclick = async () => {
   }
 };
 horse.addEventListener('ar-status', ({ detail }) => {
-  inAR = detail.status === 'session-started' || detail.status === 'object-placed';
-  if (inAR) horse.append(bar);
-  else {
-    $('main').append(bar);
-    frameHorse();
+  const active = detail.status === 'session-started' || detail.status === 'object-placed';
+  if (active !== inAR) {
+    inAR = active;
+    // Only the viewer's default slot is part of the WebXR DOM overlay.
+    (inAR ? horse : $('main')).append(bar);
+    if (!inAR) updatePreview();
   }
   if (detail.status === 'failed') {
     webXRFailed = true;
@@ -162,8 +172,12 @@ horse.addEventListener('progress', e => {
   const p = $('progress');
   if (p) p.value = e.detail.totalProgress;
 });
-horse.addEventListener('load', () => { status.hidden = true; });
+horse.addEventListener('load', () => {
+  status.hidden = true;
+  place.disabled = false;
+});
 function loadError() {
+  place.disabled = false;
   status.hidden = false;
   status.innerHTML = '<span>3D preview unavailable</span><button>Retry</button>';
   status.querySelector('button').onclick = () => location.reload();
