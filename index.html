@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Arabian Horse · Equus AR</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/>
+      <path d="m12 5.7 5.7 3.2v6.2L12 18.4l-5.7-3.3V8.9zM6.5 9l5.5 3.1L17.5 9M12 12.1v6"/>
+    </symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4" stroke-width="2.1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 32 24"><path d="M13 18C6 17.6 2 15.3 2 12c0-3.6 6.2-6 14-6s14 2.4 14 6c0 2.5-3.1 4.7-8 5.5M10 14l4 4-4.5 3.3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.3 8.3 0 1 1 1.6 7.5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5.6" y="4" width="4.6" height="16" rx="1"/><rect x="13.8" y="4" width="4.6" height="16" rx="1"/></g></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9a1.2 1.2 0 0 1 1.8-1.1l12.1 7.1a1.25 1.25 0 0 1 0 2.2L7.8 20.2A1.2 1.2 0 0 1 6 19Z"/></symbol>
+    <symbol id="height" viewBox="0 0 24 24"><path d="M6 2h12M6 22h12M12 5v14M9 8l3-3 3 3m-6 8 3 3 3-3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wordmark"><img src="./mark.svg" width="42" height="42" alt="">Equus<sup>AR</sup></div>
+    <div class="actions">
+      <button id="about" aria-label="About this horse" title="About this horse"><svg><use href="#info"/></svg></button>
+      <button id="fullscreen" aria-label="Full screen" title="Full screen"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="description" aria-label="Horse details">
+      <p class="eyebrow">Equus ferus caballus</p>
+      <h1>Arabian <em>Horse</em></h1>
+      <div class="details"><span class="coat"></span>Dapple grey<span class="divider"></span><svg><use href="#height"/></svg>2.08 m tall</div>
+    </section>
+    <button id="place" class="primary"><svg><use href="#cube"/></svg>View in your space</button>
+
+    <model-viewer id="horse" alt="Animated dapple-grey Arabian horse"
+      src="./models/arabian.glb" ios-src="./models/idle.usdz" ar ar-placement="floor"
+      ar-modes="webxr quick-look" ar-scale="auto" xr-environment
+      camera-controls touch-action="none" interaction-prompt="none"
+      camera-orbit="63deg 82deg 5.2m" field-of-view="30deg"
+      max-field-of-view="62deg" min-field-of-view="14deg" camera-target="0m 1.04m 0m"
+      min-camera-orbit="auto 30deg 2m" max-camera-orbit="auto 92deg 9m"
+      environment-image="neutral" shadow-intensity="1" shadow-softness="0.85"
+      exposure=".77" animation-name="idle" animation-crossfade-duration="320" autoplay loading="eager">
+      <span slot="ar-button" hidden></span><span slot="progress-bar" hidden></span>
+      <div class="scan">Move your phone slowly over a flat, well-lit floor.</div>
+      <div class="transport" role="group" aria-label="Animation">
+        <button id="toggle" aria-label="Pause animation" title="Pause animation"><svg><use href="#pause"/></svg></button>
+        <div class="motions">
+          <button data-motion="idle" aria-pressed="true">Idle</button>
+          <button data-motion="walk" aria-pressed="false">Walk</button>
+          <button data-motion="canter" aria-pressed="false">Canter</button>
+          <button data-motion="run" aria-pressed="false">Run</button>
+          <button data-motion="jump" aria-pressed="false">Jump</button>
+        </div>
+      </div>
+    </model-viewer>
+    <div id="status" role="status"><span>Loading horse…</span><progress max="1"></progress></div>
+    <div class="hint"><svg viewBox="0 0 32 24"><use href="#rotate"/></svg>Drag to rotate</div>
+    <div class="camera" role="group" aria-label="Camera">
+      <button id="reset-view" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+      <div class="zoom">
+        <button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+        <button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="modal-heading">
+    <button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <h2 id="modal-heading"></h2>
+    <div id="instructions">
+      <img id="qr" alt="QR code for opening this horse on your phone" width="210" height="210" hidden>
+      <p id="guidance"></p>
+      <p>Point your camera at a clear, level floor. Move slowly until the surface is detected. Pinch to resize.</p>
+      <button id="copy">Copy link</button>
+    </div>
+    <div id="credits" hidden>
+      <p>This dapple-grey Arabian stands 2.08 m from hoof to ear. Choose a motion and tap <b>View in your space</b> to place the horse on a flat surface. Each motion loops in place.</p>
+      <p>Drag to orbit, pinch or scroll to zoom, and use the reset arrow to return to the starting view.</p>
+      <p>Model by <a href="https://grab3d.com/models/animals/arabian-horse/" target="_blank" rel="noopener noreferrer">Grab3D</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. AI-assisted mesh and textures, adapted for mobile AR. <a href="./licenses.txt" target="_blank" rel="noopener">Licenses</a></p>
+    </div>
+  </dialog>
+</body>
+</html>
