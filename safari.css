@@ -1,0 +1,42 @@
+body {overflow:auto}
+header {position:fixed;top:max(env(safe-area-inset-top),18px);z-index:5}
+#exit {
+  display:grid;place-items:center;pointer-events:auto;color:var(--ink);
+  height:44px;width:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+}
+#intro {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:100dvh;padding:calc(68px + max(env(safe-area-inset-top),18px)) 22px max(16px,env(safe-area-inset-bottom));
+}
+.orbit-art {width:min(230px,23dvh);position:relative;margin:0 auto 15px}
+.orbit-art svg {width:100%;height:auto;stroke:#c0bdb4;stroke-width:2}
+.orbit-art path {stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}
+.orbit-art circle {fill:#ed592b25;stroke:none}
+.orbit-art circle:last-child {fill:var(--accent)}
+.orbit-art img {position:absolute;width:24%;top:-2%;left:17%;background:var(--paper);border-radius:50%}
+#intro h1 {font-size:clamp(50px,16vw,86px);margin:0;line-height:1}
+#intro h1 em {display:inline}
+#message {font-size:16px;line-height:1.55;max-width:325px;color:#53514d;margin:19px auto 28px}
+#start {background:#c64319;color:white;min-height:55px;width:min(330px,100%);font-weight:750}
+#start:disabled {background:#dedad3;color:#554f43;cursor:progress}
+#return {margin:16px auto 30px;padding:5px;font-weight:650;font-size:14px}
+#intro small,#intro small a {color:#625f58;font-size:11px;line-height:1.75}
+#feed,#tracking {position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#tracking {z-index:3;pointer-events:none;color:white;text-align:center}
+body:has(#feed:not([hidden])) {background:#171715;overflow:hidden}
+body:has(#feed:not([hidden])) .wordmark {visibility:hidden}
+#scan,#playback button {
+  background:#1b1b19ed;border:1px solid #fff4;box-shadow:0 3px 14px #0002;
+  border-radius:28px;font-size:15px;font-weight:750;
+}
+#scan,#playback {position:absolute;left:50%;transform:translateX(-50%);bottom:max(25px,env(safe-area-inset-bottom))}
+#scan {width:min(90%,375px);padding:14px 20px}
+#playback {display:flex;gap:8px;white-space:nowrap;pointer-events:auto}
+#playback button {min-height:49px;gap:10px;padding:0 16px}
+#playback #pause {background:#ae3512}
+@media (max-height:510px) {
+  .orbit-art {display:none}
+  #intro {padding-top:56px}
+  #message {margin:10px auto 16px;max-width:475px}
+  #return {margin:9px auto}
+}

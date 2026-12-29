@@ -68,15 +68,24 @@ h1 em {display:block;font-weight:400}
   box-shadow:inset 0 0 0 1px #0001;
 }
 .divider {height:15px;width:1px;margin:0 8px;background:var(--line)}
-.primary {
+.launch {
   position:absolute;z-index:2;left:7.7vw;top:calc(47% - var(--shift) + var(--title) * 1.16 + 22px + min(5dvh,50px));
-  background:var(--accent);color:white;min-height:60px;gap:12px;padding:0 29px;
+  display:flex;gap:10px;min-height:60px;
+}
+.primary {
+  background:var(--accent);color:white;gap:12px;padding:0 29px;flex:1;white-space:nowrap;
   font-size:clamp(16px,1.16vw,20px);letter-spacing:-.025em;font-weight:750;
 }
 .primary svg {width:25px;height:25px}
 .primary:disabled {opacity:.65;cursor:progress}
 .primary:has(small:not([hidden])) {padding:4px 14px;gap:8px;background:#c64319}
 .primary small {display:block;font-size:12px;font-weight:600;letter-spacing:0}
+.launch:has(#circle-entry:not([hidden])) #place {background:var(--ink)}
+.launch:has(#circle-entry:not([hidden])) .primary {min-width:0;padding:4px 12px}
+#circle-entry .compass::after {background:#fff}
+@media (max-width:360px) {
+  .launch:has(#circle-entry:not([hidden])) .primary {font-size:14px;gap:6px;padding:3px 6px}
+}
 .transport {
   display:flex;align-items:center;gap:12px;position:absolute;bottom:var(--foot);
   padding:8px 11px 8px 8px;left:50%;transform:translateX(-50%);z-index:2;
@@ -124,7 +133,7 @@ a {color:#b03811}
 @media (max-width:1040px) {
   :root {--edge:3.6vw}
   .motions button {padding:0 14px}
-  .description,.primary {left:6vw}
+  .description,.launch {left:6vw}
   .camera,.actions {gap:6px}
   .hint {font-size:13px}
 }
@@ -154,7 +163,7 @@ a {color:#b03811}
   .details {justify-content:center;font-size:14px}
   #horse {left:0;width:100%;top:calc(6dvh + 95px + var(--title));height:calc(100dvh - 6dvh - 114px - var(--title) - var(--foot) - 65px)}
   #status {left:50%;top:49%}
-  .primary {left:50%;top:auto;bottom:calc(var(--foot) - 76px);width:min(92%,460px);min-height:57px;translate:-50% 0}
+  .launch {left:50%;top:auto;bottom:calc(var(--foot) - 76px);width:min(92%,460px);min-height:57px;translate:-50% 0}
   .transport {width:min(92%,460px);gap:4px;padding:7px}
   .motions {flex:1;gap:0;justify-content:space-evenly}
   .motions button {padding:0 3.2%;font-size:clamp(12px,3.55vw,15px);height:39px}
@@ -165,7 +174,7 @@ a {color:#b03811}
 @media (max-aspect-ratio:1/1) and (max-height:680px) {
   .description {top:70px}
   #horse {top:calc(98px + var(--title));height:calc(100dvh - 165px - var(--title) - var(--foot))}
-  .primary {min-height:51px;bottom:calc(var(--foot) - 63px)}
+  .launch {min-height:51px;bottom:calc(var(--foot) - 63px)}
   :root {--foot:calc(max(14px,env(safe-area-inset-bottom)) + 64px)}
 }
 @media (min-aspect-ratio:1/1) and (max-height:580px) {
@@ -176,7 +185,8 @@ a {color:#b03811}
   .actions button,.camera button {width:34px;height:34px}
   .description {top:42%;left:5vw}
   .eyebrow,.hint,.zoom {display:none}
-  .primary {top:calc(42% + var(--title) * 1.2 + 23px);left:5vw;min-height:43px;padding:0 18px;font-size:14px}
+  .launch {top:calc(42% + var(--title) * 1.2 + 23px);left:5vw;min-height:43px}
+  .primary {padding:0 18px;font-size:14px}
   h1 {margin:.04em 0 .24em}
   .details {font-size:12px}
   .transport {padding:5px;gap:5px}
