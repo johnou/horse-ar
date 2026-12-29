@@ -1,6 +1,7 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises';
 import QRCode from 'qrcode';
 import './scene-viewer.mjs';
+import './ar-assets.mjs';
 
 const origin = new URL(process.argv[2] || 'https://johnou.github.io/horse-ar/');
 if (origin.protocol !== 'https:' || !origin.pathname.endsWith('/')) {

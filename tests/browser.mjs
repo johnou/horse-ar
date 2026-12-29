@@ -71,6 +71,7 @@ try {
   await ready(phone);
   assert.equal(await phone.locator('#horse').getAttribute('animation-name'), 'jump');
   assert.ok(await phone.locator('#quicklook-hint').isVisible());
+  assert.ok(await phone.locator('#circle-entry').isVisible());
   for (const clip of ['jump','idle','canter','run','walk']) {
     await phone.locator('[data-motion=' + clip + ']').tap();
     await phone.locator('#place').tap();
@@ -79,7 +80,7 @@ try {
   for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024]]) {
     await phone.setViewportSize({width,height});
     await phone.waitForTimeout(150);
-    const visible = await phone.evaluate(() => [...document.querySelectorAll('#place,.transport button,#about,#reset-view')].every(b=>{
+    const visible = await phone.evaluate(() => [...document.querySelectorAll('#place,#circle-entry,.transport button,#about,#reset-view')].every(b=>{
       const r=b.getBoundingClientRect();
       return r.left>=0 && r.right<=innerWidth && r.bottom<=innerHeight && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
     }));

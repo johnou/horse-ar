@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Circle Me · Equus AR</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./safari.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/build/three.module.min.js"}}
+  </script>
+  <script type="module" src="./safari.js"></script>
+</head>
+<body>
+  <canvas id="feed" hidden></canvas>
+  <header>
+    <div class="wordmark"><img src="./mark.svg" width="42" height="42" alt="">Equus<sup>AR</sup></div>
+    <a href="./" id="exit" aria-label="Close Circle Me"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></a>
+  </header>
+  <main id="intro">
+    <div class="orbit-art" aria-hidden="true">
+      <svg viewBox="0 0 220 132">
+        <ellipse cx="110" cy="72" rx="100" ry="48" stroke-dasharray="4 5"/>
+        <path d="M10 72c0 26 45 48 100 48s100-22 100-48m-8 9 8-9 5 10"/>
+        <circle cx="110" cy="72" r="13"/><circle cx="110" cy="72" r="5"/>
+      </svg>
+      <img src="./mark.svg" alt="">
+    </div>
+    <h1>Circle <em>Me</em></h1>
+    <p id="message" role="status">Allow camera and motion access. Scan a clear, level floor, then turn your phone to follow the horse around you at a 4 m radius.</p>
+    <button id="start" disabled>Loading horse…</button>
+    <a id="return" href="./">Back to preview</a>
+    <small>8th Wall XR Engine © 2026 Niantic Spatial, Inc.<br>
+      <a href="./vendor/xr/LICENSE">License and warranty disclaimer</a> · <a href="./vendor/three/LICENSE">Three.js</a>
+    </small>
+  </main>
+  <section id="tracking" hidden aria-label="Circle Me">
+    <p id="scan" role="status">Move your phone slowly over a well-lit floor.</p>
+    <p id="direction" hidden></p>
+    <div id="playback" hidden>
+      <button id="pause">Pause</button>
+      <button id="ahead"><span class="compass" aria-hidden="true"></span>Bring in front<span class="radius">4 m</span></button>
+    </div>
+  </section>
+  <script>
+    // Keep an exit path on browsers that cannot load modern Three.js modules.
+    setTimeout(() => {
+      if (document.getElementById('start').textContent === 'Loading horse…') {
+        document.getElementById('message').textContent = 'Tracking could not load. Check your connection or try the latest Safari.';
+        const button = document.getElementById('start');
+        button.textContent = 'Retry';
+        button.disabled = false;
+        button.onclick = () => location.reload();
+      }
+    }, 45000);
+  </script>
+</body>
+</html>

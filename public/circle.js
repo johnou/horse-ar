@@ -26,6 +26,16 @@ export function orbitPose(camera, angle) {
   };
 }
 
+export function showBearing(angle, camera, button, guide) {
+  const bearing = angle - heading(camera.matrixWorld.elements);
+  button.style.setProperty('--bearing', bearing + 'rad');
+  const relative = Math.atan2(Math.sin(bearing), Math.cos(bearing));
+  const halfView = Math.atan(1 / camera.projectionMatrix.elements[0]);
+  guide.hidden = Math.abs(relative) <= halfView;
+  const label = relative > 0 ? 'Turn right →' : '← Turn left';
+  if (guide.textContent !== label) guide.textContent = label;
+}
+
 // model-viewer passes the Three.js scene to this synchronous registration hook.
 // Release it immediately so the viewer retains its normal render pipeline.
 export function getXRScene(viewer) {
@@ -73,13 +83,7 @@ export function startCircle(viewer, scene, button, guide) {
     model.rotation.z = initialRoll + .13;
 
     // Only the indicator depends on where the phone is pointing after launch.
-    const bearing = angle - heading(camera);
-    button.style.setProperty('--bearing', bearing + 'rad');
-    const relative = Math.atan2(Math.sin(bearing), Math.cos(bearing));
-    const halfView = Math.atan(1 / scene.xrCamera.projectionMatrix.elements[0]);
-    guide.hidden = Math.abs(relative) <= halfView;
-    const label = relative > 0 ? 'Turn right →' : '← Turn left';
-    if (guide.textContent !== label) guide.textContent = label;
+    showBearing(angle, scene.xrCamera, button, guide);
   }
   update();
   // Fired for each tracked XR frame after pose and placement, before rendering.

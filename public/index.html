@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f5f4f0">
   <title>Arabian Horse · Equus AR</title>
   <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
   <link rel="preload" href="./manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,10 +43,17 @@
       <h1>Arabian <em>Horse</em></h1>
       <div class="details"><span class="coat"></span>Dapple grey<span class="divider"></span><svg><use href="#height"/></svg>2.08 m tall</div>
     </section>
-    <button id="place" class="primary">
-      <svg><use href="#cube"/></svg>
-      <span>View in your space<small id="quicklook-hint" hidden>In AR, open Animation to switch motions</small><small id="xr-hint" hidden>Place the horse to try Circle Me</small></span>
-    </button>
+    <div class="launch">
+      <button id="place" class="primary">
+        <svg><use href="#cube"/></svg>
+        <span id="place-label"><span id="place-title">View in your space</span><small id="xr-hint" hidden>Place the horse to try Circle Me</small></span>
+        <span id="quicklook-hint" hidden>Quick Look<small>Place horse</small></span>
+      </button>
+      <button id="circle-entry" class="primary" hidden>
+        <span class="compass" aria-hidden="true"></span>
+        <span>Circle Me<small>4 m radius</small></span>
+      </button>
+    </div>
 
     <model-viewer id="horse" alt="Animated dapple-grey Arabian horse"
       src="./models/arabian.glb" ios-src="./models/idle.usdz?v=2" ar ar-placement="floor"
@@ -94,14 +101,14 @@
       <img id="qr" alt="QR code for opening this horse on your phone" width="210" height="210" hidden>
       <p id="guidance"></p>
       <p>Point your camera at a clear, level floor. Move slowly until the surface is detected. Pinch to resize.</p>
-      <p>In WebXR, tap <b>Circle Me</b> after placement. Turn your phone to follow the horse. In Quick Look, choose <b>Animation</b> to switch motions.</p>
+      <p>On iPhone or iPad, tap <b>Circle Me</b> on the preview page. In WebXR, tap it after placement. Turn your phone to follow the horse.</p>
       <button id="copy">Copy link</button>
     </div>
     <div id="credits" hidden>
       <p>This dapple-grey Arabian stands 2.08 m from hoof to ear. Choose a motion and tap <b>View in your space</b> to place the horse on a flat surface. Each motion loops in place.</p>
       <p>Drag to orbit, pinch or scroll to zoom, and use the reset arrow to return to the starting view.</p>
       <p>Change motions in AR with the bottom controls in WebXR or the <b>Animation</b> menu in Quick Look. In Google Scene Viewer, choose a motion before opening AR.</p>
-      <p>In WebXR, <b>Circle Me</b> makes the horse run around your phone at a 4 m radius. The dot shows its direction. Tap <b>Stop circle</b> to return to the original spot.</p>
+      <p><b>Circle Me</b> makes the horse run around your phone at a 4 m radius. On iPhone or iPad, open it here in Safari. In WebXR, start it after placement. The dot shows the horse’s direction.</p>
       <p>Model by <a href="https://grab3d.com/models/animals/arabian-horse/" target="_blank" rel="noopener noreferrer">Grab3D</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. AI-assisted mesh and textures, adapted for mobile AR. <a href="./licenses.txt" target="_blank" rel="noopener">Licenses</a></p>
     </div>
   </dialog>
