@@ -28,6 +28,14 @@ Open the printed HTTPS URL on your phone. The temporary public link needs both p
 3. Allow camera access. Aim at a well-lit, level surface with visible texture. Move the phone slowly to let it detect the floor. Leave room for the whole horse.
 4. Drag to move and pinch to resize. In Quick Look, choose **AR** if the object tab is open.
 
+## Circle Me
+
+In Chrome on a WebXR phone, place the horse on a level floor and tap **Circle Me · 4 m**. The horse starts ahead of you and runs clockwise. Each lap takes about 5.6 seconds. Turn the phone to follow it. The dot on the button shows the horse’s bearing, and arrows help you find it offscreen.
+
+The centre follows the phone’s horizontal position, even while the motion is paused. Raising or tilting the phone leaves the horse on the detected floor. The path assumes a flat, open area and does not detect obstacles. Tap **Stop circle** to restore the previous motion and placement, or select a motion to play it at the original spot.
+
+Circle Me needs a live WebXR camera pose. [Quick Look and Scene Viewer run outside the page](https://modelviewer.dev/examples/augmentedreality/) and keep their existing animation options. The integration uses the scene supplied by model-viewer 4.4.0. Run the XR tests before upgrading it.
+
 ## Change motion in AR
 
 - **Android WebXR** — Tap Idle, Walk, Canter, Run or Jump in the bottom bar. The horse stays placed. Tap pause to freeze the pose, then play to resume. Choosing another motion resumes playback.
@@ -52,7 +60,7 @@ npm run delivery
 for clip in public/models/*.usdz; do usdchecker --arkit "$clip"; done
 ```
 
-The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor, then switch motions in one session. The Quick Look exporter verifies every animation binding and loop in each package. Confirm camera tracking and Quick Look's configuration menu on a physical phone.
+The browser, XR and delivery checks accept a URL as the last argument, e.g. `npm run browser -- https://your-host.trycloudflare.com`. XR tests use a synthetic wall and floor, switch motions and check the rendered horse’s radius as the phone moves. The Quick Look exporter verifies every animation binding and loop in each package. Confirm camera tracking and Quick Look's configuration menu on a physical phone.
 
 ## Rebuild models
 

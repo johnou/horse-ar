@@ -1,7 +1,11 @@
+import { getXRScene, startCircle } from './circle.js';
+
 const $ = selector => document.querySelector(selector);
 const horse = $('#horse');
 const bar = $('.transport');
 const place = $('#place');
+const circle = $('#circle');
+const direction = $('#direction');
 const dialog = $('dialog');
 const status = $('#status');
 const buttons = [...document.querySelectorAll('[data-motion]')];
@@ -10,13 +14,24 @@ const initial = new URLSearchParams(location.search).get('motion');
 let motion = buttons.some(b => b.dataset.motion === initial) ? initial : 'idle';
 let inAR = false;
 let webXRFailed = false;
+let xrScene = null;
+let endCircle = null;
+let previousMotion;
 const onAndroid = /Android/i.test(navigator.userAgent);
 const onApple = /iPad|iPhone|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const quickLook = onApple && document.createElement('a').relList.supports('ar');
+let preferWebXR = false;
 
 $('main').append(bar);
 $('#quicklook-hint').hidden = !quickLook;
+// Some browsers offer both. Prefer a tracked session when hit testing works.
+if (quickLook && window.XRSession?.prototype.requestHitTestSource && navigator.xr) {
+  navigator.xr.isSessionSupported('immersive-ar').then(supported => {
+    preferWebXR = supported;
+    if (horse.loaded) updateARHints();
+  }).catch(() => { /* Keep the native Quick Look link. */ });
+}
 // Wait for WebXR detection before offering the single-motion Android fallback.
 place.disabled = onAndroid && !!navigator.xr;
 
@@ -67,6 +82,7 @@ $('#copy').onclick = async () => {
 };
 
 function selectMotion(name) {
+  stopCircle();
   motion = name;
   for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.motion === name);
   horse.setAttribute('animation-name', name);
@@ -74,6 +90,26 @@ function selectMotion(name) {
   setIcon($('#toggle'), 'pause', 'Pause animation');
   if (!inAR) updatePreview();
 }
+
+function stopCircle() {
+  if (!endCircle) return;
+  endCircle();
+  endCircle = null;
+  circle.setAttribute('aria-pressed', 'false');
+  $('#circle-label').textContent = 'Circle Me';
+}
+
+circle.onclick = () => {
+  if (endCircle) {
+    selectMotion(previousMotion);
+  } else if (xrScene && horse.getAttribute('ar-tracking') !== 'not-tracking') {
+    previousMotion = motion;
+    selectMotion('run');
+    endCircle = startCircle(horse, xrScene, circle, direction);
+    circle.setAttribute('aria-pressed', 'true');
+    $('#circle-label').textContent = 'Stop circle';
+  }
+};
 
 function updatePreview() {
   horse.setAttribute('ios-src', './models/' + motion + '.usdz?v=2');
@@ -137,7 +173,7 @@ window.addEventListener('hashchange', checkFallback);
 checkFallback();
 
 place.onclick = async () => {
-  if (quickLook) {
+  if (quickLook && !(preferWebXR && horse.canActivateAR && !webXRFailed)) {
     // Stay inside the tap even while the WebGL preview is loading.
     const link = document.createElement('a');
     link.rel = 'ar';
@@ -156,6 +192,9 @@ place.onclick = async () => {
 };
 horse.addEventListener('ar-status', ({ detail }) => {
   const active = detail.status === 'session-started' || detail.status === 'object-placed';
+  if (!active && endCircle) selectMotion(previousMotion);
+  xrScene = detail.status === 'object-placed' ? getXRScene(horse) : null;
+  circle.hidden = !xrScene;
   if (active !== inAR) {
     inAR = active;
     // Only the viewer's default slot is part of the WebXR DOM overlay.
@@ -164,6 +203,7 @@ horse.addEventListener('ar-status', ({ detail }) => {
   }
   if (detail.status === 'failed') {
     webXRFailed = true;
+    updateARHints();
     if (onAndroid) sceneViewer();
     else guide(true);
   }
@@ -172,8 +212,14 @@ horse.addEventListener('progress', e => {
   const p = $('progress');
   if (p) p.value = e.detail.totalProgress;
 });
+function updateARHints() {
+  const useXR = (!quickLook || preferWebXR) && horse.canActivateAR && !webXRFailed && !!navigator.xr;
+  $('#quicklook-hint').hidden = !quickLook || useXR;
+  $('#xr-hint').hidden = !useXR;
+}
 horse.addEventListener('load', () => {
   status.hidden = true;
+  updateARHints();
   place.disabled = false;
 });
 function loadError() {
